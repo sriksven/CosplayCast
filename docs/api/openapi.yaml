@@ -1,0 +1,44 @@
+openapi: 3.0.3
+info:
+  title: CosplayCast API
+  version: 0.1.0
+paths:
+  /health:
+    get:
+      responses:
+        '200':
+          description: Service health
+  /analyze:
+    post:
+      summary: Upload a selfie and create a session
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                photo:
+                  type: string
+                  format: binary
+      responses:
+        '201':
+          description: Face profile and session ID
+  /match:
+    post:
+      summary: Generate ranked character matches
+      responses:
+        '200':
+          description: Character matches
+  /costume:
+    post:
+      summary: Generate a costume shopping list
+      responses:
+        '200':
+          description: Costume items
+  /preview:
+    post:
+      summary: Generate an AR preview
+      responses:
+        '200':
+          description: AR preview URL

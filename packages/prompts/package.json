@@ -1,0 +1,20 @@
+{
+  "name": "@cosplaycast/prompts",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@cosplaycast/shared-types": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "^1.6.1"
+  }
+}

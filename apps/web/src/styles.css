@@ -1,0 +1,451 @@
+:root {
+  color: #171717;
+  background: #f5f1ea;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.68;
+}
+
+.appShell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(320px, 410px) minmax(0, 1fr);
+  gap: 0;
+}
+
+.uploadPanel {
+  min-height: 100vh;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: #111111;
+  color: #faf8f3;
+}
+
+.brandRow {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.brandMark,
+.iconButton {
+  width: 44px;
+  height: 44px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #263d52;
+  color: #fff;
+}
+
+.brandRow h1,
+.profileSummary h2,
+.emptyState h2,
+.costumePanel h2,
+.previewPanel h2,
+.chaosPanel h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.brandRow h1 {
+  font-size: 30px;
+  line-height: 1.08;
+}
+
+.brandRow p,
+.costumePanel p,
+.previewPanel p,
+.chaosPanel p,
+.emptyState p {
+  margin: 4px 0 0;
+  color: #c9c4bb;
+}
+
+.dropzone {
+  min-height: 230px;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  background: #1d1b1a;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.dropzone span {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.dropzone small {
+  color: #c9c4bb;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.primaryButton,
+.ghostButton {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  padding: 0 14px;
+}
+
+.primaryButton {
+  border: 0;
+  background: #d8492f;
+  color: #fff;
+}
+
+.ghostButton {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: #fff;
+}
+
+.progressList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.progressList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #8f8981;
+}
+
+.progressList span {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.progressList .active {
+  color: #f0c04d;
+}
+
+.progressList .complete {
+  color: #77c58b;
+}
+
+.errorBanner {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #491d1d;
+  color: #ffd7d2;
+}
+
+.workspace {
+  min-width: 0;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 410px);
+  gap: 22px;
+  align-items: start;
+}
+
+.emptyState,
+.profileSummary,
+.costumePanel,
+.previewPanel,
+.chaosPanel {
+  border: 1px solid #ded6ca;
+  background: #fffaf1;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.emptyState {
+  min-height: calc(100vh - 56px);
+  display: grid;
+  align-content: center;
+}
+
+.emptyState h2 {
+  font-size: 38px;
+}
+
+.emptyState p {
+  color: #655d54;
+  max-width: 520px;
+}
+
+.resultsLayout {
+  display: grid;
+  gap: 18px;
+}
+
+.profileSummary dl {
+  margin: 16px 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.profileSummary div {
+  padding: 12px;
+  border-radius: 8px;
+  background: #efe8dc;
+}
+
+.profileSummary dt {
+  color: #71685e;
+  font-size: 13px;
+}
+
+.profileSummary dd {
+  margin: 2px 0 0;
+  text-transform: capitalize;
+  font-weight: 700;
+}
+
+.matchGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.characterCard {
+  position: relative;
+  min-height: 372px;
+  text-align: left;
+  border: 1px solid #ded6ca;
+  border-radius: 8px;
+  background: #fffaf1;
+  padding: 0;
+  overflow: hidden;
+  color: inherit;
+}
+
+.characterCard.selected {
+  outline: 3px solid #2d7c8c;
+}
+
+.characterCard img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.rankBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  padding: 4px 9px;
+  font-weight: 800;
+}
+
+.characterBody,
+.costumePanel header,
+.previewPanel header,
+.chaosPanel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.characterBody {
+  padding: 14px 14px 0;
+}
+
+.characterBody h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.characterBody p,
+.reason {
+  color: #655d54;
+}
+
+.characterBody p,
+.reason,
+.itemCount {
+  margin: 4px 0 0;
+}
+
+.score,
+.itemCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.score {
+  color: #b13f2a;
+  font-weight: 800;
+}
+
+.reason {
+  padding: 0 14px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.itemCount {
+  padding: 12px 14px 14px;
+  color: #2d7c8c;
+  font-weight: 700;
+}
+
+.sideRail {
+  display: grid;
+  gap: 18px;
+}
+
+.previewPanel img {
+  width: 100%;
+  margin-top: 14px;
+  border-radius: 8px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #e6ddd0;
+}
+
+.costumePanel header strong {
+  font-size: 28px;
+  color: #2d7c8c;
+}
+
+.costumeList {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.costumeItem {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #efe8dc;
+}
+
+.costumeItem h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.costumeItem p {
+  margin: 3px 0;
+  color: #655d54;
+}
+
+.costumeItem span {
+  color: #7f4b2c;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.iconButton {
+  border: 0;
+}
+
+.providerToggles,
+.failoverLog {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.providerToggles label,
+.failoverLog div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .appShell,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .uploadPanel {
+    min-height: auto;
+  }
+
+  .emptyState {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 680px) {
+  .uploadPanel,
+  .workspace {
+    padding: 18px;
+  }
+
+  .profileSummary dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .emptyState h2 {
+    font-size: 30px;
+  }
+}
